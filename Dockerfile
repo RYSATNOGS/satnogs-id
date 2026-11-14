@@ -1,11 +1,12 @@
 # satnogs-id image. The container IS the environment (no host venv), matching the sibling repos.
 # It bundles Cees Bassa's strf/rffit (the identification engine) + the Python package.
-FROM python:3.14-slim
+FROM python:slim
 
 # strf/rffit build deps. pgplot5 is non-free on Debian Trixie and the package is pgplot5-dev.
+# HDF5 headers and pkg-config let pip build h5py when a wheel is unavailable.
 RUN sed -i 's/^Components: .*/Components: main contrib non-free non-free-firmware/' /etc/apt/sources.list.d/debian.sources \
     && apt-get update && apt-get install -y --no-install-recommends \
-      git make gcc gfortran \
+      git make gcc gfortran libhdf5-dev pkg-config \
       pgplot5-dev libpng-dev libx11-dev libgsl-dev libfftw3-dev libsox-dev dos2unix \
       libgomp1 ca-certificates \
     && rm -rf /var/lib/apt/lists/*

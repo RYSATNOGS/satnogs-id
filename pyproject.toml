@@ -4,21 +4,21 @@ version = "0.1.0"
 description = "Post-launch object identification from multi-station SatNOGS Doppler (wraps strf/rffit)"
 requires-python = ">=3.10"
 dependencies = [
-    "requests>=2.34.2",
-    "numpy>=2.2.6",
-    "scipy>=1.15.3",
-    "skyfield>=1.55",
-    "h5py>=3.16.0",
-    "datasets>=5.0.1",
-    "huggingface_hub>=1.27.0",
-    "gradio>=6.24.0",
+    "requests",
+    "numpy",
+    "scipy",
+    "skyfield",
+    "h5py",
+    "datasets",
+    "huggingface_hub",
+    "gradio",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=9.1.1"]
+dev = ["pytest"]
 
 [build-system]
-requires = ["setuptools>=84.0.0"]
+requires = ["setuptools"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]

@@ -1,7 +1,7 @@
 """M0 geometry validation: extract the measured Doppler track from a SatNOGS .h5
 waterfall and overlay skyfield's predicted Doppler from the embedded per-obs TLE.
 If they agree, the TEME->topocentric->range-rate geometry is trustworthy (the §5
-non-negotiable gate) before any scoring. Runs in the python:3.14-slim container."""
+non-negotiable gate) before any scoring. Runs in the M0 probe container."""
 
 from datetime import timedelta
 

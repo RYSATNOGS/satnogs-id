@@ -1,11 +1,11 @@
 # M0 strf/rffit wrap image: build Cees Bassa's strf (rffit identify) + python extraction deps.
-# rffit is interactive (pgplot); we drive it headless via Xvfb + xdotool (no patching).
-FROM python:3.14-slim
+# Build from the repository root with -f notebooks/m0/Dockerfile.strf.
+FROM python:slim
 
 # pgplot5 is non-free on Debian Trixie and the package is pgplot5-dev.
 RUN sed -i 's/^Components: .*/Components: main contrib non-free non-free-firmware/' /etc/apt/sources.list.d/debian.sources \
     && apt-get update && apt-get install -y --no-install-recommends \
-      git make gcc gfortran \
+      git make gcc gfortran libhdf5-dev pkg-config \
       pgplot5-dev libpng-dev libx11-dev libgsl-dev libfftw3-dev libsox-dev dos2unix \
       xvfb xdotool x11-utils libgomp1 ca-certificates \
     && rm -rf /var/lib/apt/lists/*
@@ -14,7 +14,7 @@ RUN sed -i 's/^Components: .*/Components: main contrib non-free non-free-firmwar
 # Apply a minimal patch adding a headless `-I` identify flag (uses rffit's OWN
 # identify_satellite_from_doppler; no estimation is reimplemented).
 RUN git clone --depth 1 https://github.com/cbassa/strf.git /opt/strf
-COPY patch_rffit.py /tmp/patch_rffit.py
+COPY scripts/patch_rffit.py /tmp/patch_rffit.py
 RUN python3 /tmp/patch_rffit.py /opt/strf/rffit.c && cd /opt/strf && make
 
 ENV ST_DATADIR=/opt/strf
