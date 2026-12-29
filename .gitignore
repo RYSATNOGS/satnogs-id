@@ -229,3 +229,4 @@ _dataset_build/
 # Internal-only: kept locally, never published to the remote (purged from history)
 docs/
 tests/
+.DS_Store
